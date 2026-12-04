@@ -21,3 +21,7 @@ sed -i "/ECM_INTERFACE_RAWIP_ENABLE/d"  package/nss-packages/qca-nss-ecm/Makefil
 rm -rf package/nss-packages/nss-userspace-oss
 
 sed -i "s/luci uboot-envtools wpad-openssl/luci uboot-envtools wpad-mbedtls/" target/linux/qualcommax/Makefile
+
+# link mihomo core for openclash
+mkdir -p files/etc/openclash/core
+ln -sf /usr/libexec/mihomo-core files/etc/openclash/core/clash_meta
